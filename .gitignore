@@ -1,0 +1,29 @@
+# build output
+dist/
+*.ipk
+*.apk
+*.aab
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+windows/bin/
+windows/obj/
+windows/mpv/
+tests/media/
+
+# signing keys and local secrets: never commit
+*.jks
+*.keystore
+keystore.properties
+.env
+
+# editors / OS / python
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

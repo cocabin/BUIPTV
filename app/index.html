@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, user-scalable=no">
+<title>Bu IPTV</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- data-t: text, data-th: our own fixed markup, data-ph: placeholder; filled from i18n.js -->
+<div id="login" class="view">
+  <h1 class="brand">Bu IPTV</h1>
+  <h2 id="login-title" class="subtitle"></h2>
+  <input class="nav" id="pname" data-ph="profileName" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <div class="tabs">
+    <button class="nav" data-type="xtream">Xtream</button>
+    <button class="nav" data-type="m3u">M3U</button>
+  </div>
+  <div class="form" data-for="xtream">
+    <input class="nav" id="server" data-ph="server" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <input class="nav" id="user" data-ph="user" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <input class="nav" id="pass" type="password" data-ph="pass" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  </div>
+  <div class="form" data-for="m3u">
+    <input class="nav" id="m3u" data-ph="m3uUrl" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  </div>
+  <div class="btns"><button class="nav" id="go" data-t="save"></button><button class="nav" id="del" data-t="del"></button></div>
+  <p id="msg"></p>
+  <div class="hint" data-th="hintLogin"></div>
+</div>
+
+<div id="profiles" class="view">
+  <div class="top"><h1 data-t="profiles"></h1><div class="clock"></div></div>
+  <div class="body"><div id="p-list" class="list active"></div></div>
+  <div class="hint" data-th="hintBrowse"></div>
+</div>
+
+<div id="home" class="view">
+  <div class="top"><h1 class="brand">Bu IPTV</h1><div id="pname-top"></div><div id="refresh" class="ticon"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg></div><div id="gear" class="ticon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></div><div class="clock"></div></div>
+  <div id="cards"></div>
+  <div class="hint" data-th="hintHome"></div>
+</div>
+
+<div id="settings" class="view">
+  <div class="top"><h1 data-t="settings"></h1><div class="clock"></div></div>
+  <div id="set-tiles"></div>
+  <div class="hint" data-th="hintSettings"></div>
+</div>
+
+<div id="browse" class="view">
+  <div class="top"><h1 id="sec-title"></h1><div id="focus-name"></div><input id="q" data-ph="typeToSearch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><div class="clock"></div></div>
+  <div class="body">
+    <div id="cats" class="list"></div>
+    <div class="gcol"><div id="sortbar"></div><div id="grid"></div></div>
+  </div>
+  <div class="hint"><span id="count"></span> · <span data-th="hintBrowse"></span></div>
+</div>
+
+<div id="series" class="view">
+  <div class="s-poster"><img id="s-img" alt=""></div>
+  <div class="s-info">
+    <h1 id="s-name"></h1>
+    <p id="s-plot"></p>
+    <div id="s-seasons"></div>
+    <div id="s-eps" class="list"></div>
+  </div>
+  <div class="hint" data-th="hintSeries"></div>
+</div>
+
+<video id="video"></video>
+<div id="subs"></div>
+<div id="osd">
+  <div id="osd-title"></div>
+  <small id="osd-sub"></small>
+  <div id="osd-bar"><div class="track"><i id="osd-fill"></i></div><span id="osd-time"></span>
+    <small data-th="hintOsd"></small></div>
+  <div id="osd-btns"></div>
+  <small id="osd-keys" data-th="hintOsd2"></small>
+</div>
+<div id="chlist" class="list"></div>
+<div id="about"><h2 id="about-title"></h2><div id="about-text"></div><small data-t="aboutClose"></small></div>
+<div id="menu"><h2 id="menu-title"></h2><div id="menu-list" class="list active"></div></div>
+<div id="busy"></div>
+<div id="toast"></div>
+<script src="i18n.js"></script>
+<script src="m3u.js"></script>
+<script src="subs.js"></script>
+<script src="mkv-tracks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

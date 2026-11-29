@@ -1,0 +1,36 @@
+Bu IPTV
+Copyright (C) 2026 Bu IPTV contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, version 3 (see LICENSE).
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+Additional term under section 7(b) of the GNU GPL version 3
+-----------------------------------------------------------
+
+If you convey this program or a work based on it, you must keep the following
+author attribution, unchanged and readable, in the "About" screen (or the
+equivalent Appropriate Legal Notices) of the user interface, and in the
+README or documentation that comes with it:
+
+    Based on Bu IPTV, by the Bu IPTV contributors.
+
+Third-party code
+----------------
+
+AndroidX Media3 (https://github.com/androidx/media), Apache License 2.0,
+is used by the Android build as a library dependency.
+
+The Windows build uses:
+- mpv (https://mpv.io), GPL-2.0-or-later, shipped unmodified as mpv\mpv.exe in the
+  Windows zip. The binary is the shinchiro build
+  (https://github.com/shinchiro/mpv-winbuild-cmake, build scripts and component
+  sources); mpv source code: https://github.com/mpv-player/mpv.
+  mpv\VERSION.txt names the exact release.
+- Microsoft Edge WebView2 SDK (https://www.nuget.org/packages/Microsoft.Web.WebView2),
+  BSD-3-Clause.
+- .NET runtime (https://github.com/dotnet/runtime), MIT, bundled in LightIPTV.exe.

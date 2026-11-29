@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1222"/>
+      <stop offset="1" stop-color="#090b12"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3d8bff"/>
+      <stop offset="1" stop-color="#7a5cff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7a5cff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#7a5cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <circle cx="1060" cy="70" r="260" fill="url(#glow)"/>
+  <circle cx="180" cy="340" r="200" fill="url(#glow)" opacity=".6"/>
+
+  <!-- tv glyph -->
+  <g transform="translate(110 108)" fill="none" stroke="url(#brand)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="40" width="160" height="110" rx="18"/>
+    <path d="M45 0 L80 34 L115 0"/>
+    <path d="M60 178 H100"/>
+    <path d="M64 78 V112 L98 95 Z" fill="url(#brand)" stroke-width="6"/>
+  </g>
+
+  <text x="330" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="92" font-weight="700"
+        letter-spacing="10" fill="url(#brand)">Bu IPTV</text>
+  <text x="334" y="232" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#c9d1e3">
+    A light IPTV player made for the TV remote
+  </text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#eef1f7">
+    <rect x="334" y="262" width="150" height="42" rx="21" fill="#1c2436"/>
+    <text x="409" y="290" text-anchor="middle">LG webOS</text>
+    <rect x="496" y="262" width="160" height="42" rx="21" fill="#1c2436"/>
+    <text x="576" y="290" text-anchor="middle">Android TV</text>
+    <rect x="668" y="262" width="136" height="42" rx="21" fill="#1c2436"/>
+    <text x="736" y="290" text-anchor="middle">Windows</text>
+    <rect x="816" y="262" width="104" height="42" rx="21" fill="url(#brand)"/>
+    <text x="868" y="290" text-anchor="middle">v1.0.0</text>
+    <rect x="932" y="262" width="136" height="42" rx="21" fill="#1c2436"/>
+    <text x="1000" y="290" text-anchor="middle">GPL-3.0</text>
+  </g>
+</svg>
