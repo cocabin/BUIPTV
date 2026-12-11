@@ -37,4 +37,41 @@
     if (okTimer) { clearTimeout(okTimer); okTimer = null; send(13); }
     okLong = false;
   }, true);
+  // Desktop only: mouse wheel = volume, with a styled on-screen bar drawn here (mpv sets the level).
+  var vol = 100, box, fill, pct, icon, hideT;
+  function ui() {
+    if (box) return;
+    box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:50%;bottom:9%;transform:translateX(-50%);z-index:2147483647;' +
+      'display:flex;align-items:center;gap:14px;padding:13px 20px;border-radius:18px;pointer-events:none;' +
+      'background:linear-gradient(180deg,rgba(18,28,48,.82),rgba(12,20,36,.82));border:1px solid rgba(120,180,255,.22);' +
+      'box-shadow:0 10px 34px rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);' +
+      "font:600 20px/1 'Segoe UI',system-ui,sans-serif;color:#eaf3ff;opacity:0;transition:opacity .18s ease";
+    icon = document.createElement('span'); icon.style.cssText = 'font-size:20px;filter:drop-shadow(0 0 6px rgba(90,170,255,.6))';
+    var track = document.createElement('div');
+    track.style.cssText = 'width:260px;height:8px;border-radius:99px;background:rgba(150,185,235,.18);overflow:hidden';
+    fill = document.createElement('div');
+    fill.style.cssText = 'height:100%;border-radius:99px;transition:width .12s ease;' +
+      'background:linear-gradient(90deg,#3f8dff,#5ec6ff);box-shadow:0 0 12px rgba(74,150,255,.75)';
+    track.appendChild(fill);
+    pct = document.createElement('span'); pct.style.cssText = 'min-width:46px;text-align:right;color:#cfe4ff';
+    box.appendChild(icon); box.appendChild(track); box.appendChild(pct);
+    (document.body || document.documentElement).appendChild(box);
+  }
+  function show() {
+    ui();
+    icon.textContent = vol === 0 ? '🔇' : '🔊';
+    fill.style.width = vol + '%';
+    pct.textContent = '%' + vol;
+    box.style.opacity = '1';
+    clearTimeout(hideT);
+    hideT = setTimeout(function () { box.style.opacity = '0'; }, 1100);
+  }
+  window.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var d = e.deltaY < 0 ? 5 : -5;
+    vol = Math.max(0, Math.min(100, vol + d));
+    post('volume', [d]);
+    show();
+  }, { passive: false });
 }());
