@@ -44,6 +44,7 @@ namespace LightIPTV
         readonly List<long> audioIds = new List<long>(), textIds = new List<long>();
         int textDefault = -1, subReq;
         long curAid = -1, curSid = -1; // what mpv plays now (-1: none)
+        double vol = 100; // mpv's start volume; wheel adjusts it
         string url;
 
         // subtitle look, in the LG service values the page sends (same tables as MainActivity)
@@ -171,6 +172,7 @@ namespace LightIPTV
                 case "selectAudio": { int i = (int)a[0]; if (i >= 0 && i < audioIds.Count) Switch(audioIds[i], Keep); break; }
                 case "media": Media((string)a[0], JsonNode.Parse((string)a[1] ?? "{}").AsObject()); break;
                 case "aspect": aspect = (string)a[0]; ApplyAspect(); break;
+                case "volume": vol = Math.Max(0, Math.Min(100, vol + (double)a[0])); mpv.Set("volume", vol); break; // the page draws the bar
                 case "fullscreen": ToggleFullscreen(); break;
                 case "exit": Close(); break;
             }
@@ -416,7 +418,7 @@ namespace LightIPTV
                 "--wid=" + wid.ToInt64(), "--input-ipc-server=\\\\.\\pipe\\" + pipeName, "--idle=yes", "--force-window=yes",
                 "--no-config", "--osc=no", "--osd-level=0", "--input-default-bindings=no", "--input-vo-keyboard=no",
                 "--input-cursor=no", "--cursor-autohide=always", "--keep-open=no", "--hwdec=auto-safe", "--sid=no",
-                "--background-color=#000000", "--msg-level=all=warn",
+                "--background-color=#000000", "--msg-level=all=warn", "--audio-channels=stereo", // downmix 5.1/Dolby to stereo, else some live channels are silent
                 // after a seek, also show MKV subtitle lines that began just before the target, even without an index
                 "--demuxer-mkv-subtitle-preroll=yes", "--demuxer-mkv-subtitle-preroll-secs=5" }) si.ArgumentList.Add(a);
             proc = Process.Start(si);

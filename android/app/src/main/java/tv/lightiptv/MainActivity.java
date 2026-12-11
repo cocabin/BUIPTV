@@ -63,7 +63,7 @@ public class MainActivity extends Activity {
     private boolean readySent, textOn;
     private long okDownAt;
     private boolean okLongSent;
-    private int subSyncMs;
+    private OffsetTextRenderer offsetText; // embedded subtitle timing shift (OffsetTextRenderer)
     // subtitle look, in the webOS service units the page sends (see STYLE_ROWS in app.js)
     private int fontSize = 2, lgColor = 2, position = 2, bgOpacity = 0;
     private static final String TAG = "LightIPTV";
@@ -99,7 +99,18 @@ public class MainActivity extends Activity {
         DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
                 .setAllowCrossProtocolRedirects(true)
                 .setUserAgent("Mozilla/5.0 (Linux; Android TV) LightIPTV");
-        player = new ExoPlayer.Builder(this)
+        // Our own text renderer so embedded subtitles can be pulled earlier (negative sync); see OffsetTextRenderer.
+        androidx.media3.exoplayer.DefaultRenderersFactory renderers =
+                new androidx.media3.exoplayer.DefaultRenderersFactory(this) {
+            @Override
+            protected void buildTextRenderers(android.content.Context context,
+                    androidx.media3.exoplayer.text.TextOutput output, Looper outputLooper,
+                    int extensionRendererMode, java.util.ArrayList<androidx.media3.exoplayer.Renderer> out) {
+                offsetText = new OffsetTextRenderer(output, outputLooper);
+                out.add(offsetText);
+            }
+        };
+        player = new ExoPlayer.Builder(this, renderers)
                 .setMediaSourceFactory(new DefaultMediaSourceFactory(new DefaultDataSource.Factory(this, http)))
                 .build();
         player.setVideoSurfaceView(surface);
@@ -153,6 +164,7 @@ public class MainActivity extends Activity {
         readySent = false;
         cueLogs = 0;
         textOn = false;
+        if (offsetText != null) offsetText.setOffsetUs(0); // sync is per-video
         subtitles.setCues(null);
         MediaItem.Builder item = new MediaItem.Builder().setUri(Uri.parse(url));
         if (url.matches("(?i).*\\.m3u8(\\?.*)?$")) item.setMimeType(MimeTypes.APPLICATION_M3U8);
@@ -198,7 +210,9 @@ public class MainActivity extends Activity {
             case "setSubtitleColor": lgColor = p.optInt("color", 2); applyStyle(); break;
             case "setSubtitlePosition": position = p.optInt("position", 2); applyStyle(); break;
             case "setSubtitleBackgroundOpacity": bgOpacity = p.optInt("bgOpacity", 0); applyStyle(); break;
-            case "setSubtitleSync": subSyncMs = p.optInt("sync", 0); break;
+            case "setSubtitleSync": // our renderer shifts both ways; negative pulls earlier, positive delays
+                if (offsetText != null) offsetText.setOffsetUs(p.optInt("sync", 0) * 1000L);
+                break;
             default: break; // setSubtitleBackgroundColor: always black here
         }
     }
@@ -303,8 +317,7 @@ public class MainActivity extends Activity {
             if (!textOn) return;
             List<Cue> fixed = new ArrayList<>();
             for (Cue c : group.cues) fixed.add(c.text == null ? c : c.buildUpon().setText(fixTurkish(c.text.toString())).build());
-            if (subSyncMs > 0) main.postDelayed(() -> subtitles.setCues(fixed), subSyncMs); // later; earlier is not possible
-            else subtitles.setCues(fixed);
+            subtitles.setCues(fixed); // timing (both directions) is handled by OffsetTextRenderer
         }
     };
 

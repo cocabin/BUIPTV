@@ -838,7 +838,7 @@
   }
   function savePos() {
     var d = video.duration, t = video.currentTime;
-    if (P.back !== 'series' || !P.started || !(d > 0 && isFinite(d))) return;
+    if (P.live || !P.started || !(d > 0 && isFinite(d))) return;
     if (resumeAt > 0) return; // the jump to the saved spot has not happened yet: a "0 s" now would erase it
     posSavedAt = Date.now();
     // under 30 s or in the last 90 s (credits) counts as not started / finished
@@ -1037,7 +1037,7 @@
   function begin(url) {
     // Android: tell ExoPlayer the language and subtitle choice before it loads (see MainActivity.start)
     if (A) A.prefs(contentLang().two, !P.live && subPref().auto);
-    resumeAt = P.back === 'series' && P.urlTry === 0 && !P.hls ? getPos(P.list[P.idx].urls[0]) : 0;
+    resumeAt = !P.live && P.urlTry === 0 && !P.hls ? getPos(P.list[P.idx].urls[0]) : 0;
     video.src = url;
     var p = video.play(); if (p && p.catch) p.catch(function () { /* reported via the error event */ });
   }
